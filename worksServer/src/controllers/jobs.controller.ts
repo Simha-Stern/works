@@ -313,12 +313,6 @@ export function jobsErrorHandler (
     })
   }
 
-  console.error('Job request failed', {
-    requestId: request.id,
-    name: error.name,
-    code: error.code,
-    message: error.message
-  })
   return reply.code(500).send({
     error: {
       code: 'INTERNAL_SERVER_ERROR',
