@@ -6,15 +6,19 @@ import * as subscriptionsSchema from '../../features/subscriptions/subscriptions
 import * as reliabilitySchema from '../../features/reliability/reliability.schema'
 import { AppError } from '../http/app-error'
 
-const schema = { ...jobsSchema, ...emailIngestionSchema, ...subscriptionsSchema, ...reliabilitySchema }
-const databaseContext = new AsyncLocalStorage<NodePgDatabase<typeof schema>>()
+export const databaseSchema = { ...jobsSchema, ...emailIngestionSchema, ...subscriptionsSchema, ...reliabilitySchema }
+type Database = NodePgDatabase<typeof databaseSchema>
+const databaseContext = new AsyncLocalStorage<Database>()
 
-export function getDatabase (): NodePgDatabase<typeof schema> {
+export function getDatabase (): Database {
   const database = databaseContext.getStore()
   if (!database) throw new AppError(503, 'DATABASE_NOT_CONFIGURED', 'Database is unavailable')
   return database
 }
 
-export function setDatabaseContext (database: NodePgDatabase<typeof schema>): void {
-  databaseContext.enterWith(database)
+export function runWithDatabase<T> (
+  database: Database,
+  callback: () => T
+): T {
+  return databaseContext.run(database, callback)
 }
