@@ -1,5 +1,5 @@
-import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres'
-import { Pool } from 'pg'
+import { AsyncLocalStorage } from 'node:async_hooks'
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import * as jobsSchema from '../../features/jobs/jobs.schema'
 import * as emailIngestionSchema from '../../features/email-ingestion/email-ingestion.schema'
 import * as subscriptionsSchema from '../../features/subscriptions/subscriptions.schema'
@@ -7,28 +7,14 @@ import * as reliabilitySchema from '../../features/reliability/reliability.schem
 import { AppError } from '../http/app-error'
 
 const schema = { ...jobsSchema, ...emailIngestionSchema, ...subscriptionsSchema, ...reliabilitySchema }
-
-let pool: Pool | undefined
-let database: NodePgDatabase<typeof schema> | undefined
+const databaseContext = new AsyncLocalStorage<NodePgDatabase<typeof schema>>()
 
 export function getDatabase (): NodePgDatabase<typeof schema> {
-  if (database) return database
-
-  const connectionString = process.env.DATABASE_URL
-  if (!connectionString) {
-    throw new AppError(503, 'DATABASE_NOT_CONFIGURED', 'Database is unavailable')
-  }
-
-  pool = new Pool({ connectionString })
-  database = drizzle(pool, { schema })
+  const database = databaseContext.getStore()
+  if (!database) throw new AppError(503, 'DATABASE_NOT_CONFIGURED', 'Database is unavailable')
   return database
 }
 
-export async function closeDatabase (): Promise<void> {
-  if (!pool) return
-
-  const currentPool = pool
-  pool = undefined
-  database = undefined
-  await currentPool.end()
+export function setDatabaseContext (database: NodePgDatabase<typeof schema>): void {
+  databaseContext.enterWith(database)
 }

@@ -7,6 +7,8 @@ node_modules/
 # Environment variables and secrets
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 !.env.example
 
 # Build outputs
