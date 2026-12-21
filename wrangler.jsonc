@@ -1,21 +1,36 @@
 {
-	"name": "works",
-	"main": "./worksServer/src/worker.ts",
-	"compatibility_date": "2026-12-21",
-	"compatibility_flags": [
-		"nodejs_compat"
-	],
-	"hyperdrive": [
-		{
-			"binding": "HYPERDRIVE",
-			"id": "0ef4b7f67aa841478f854cda60b6da55"
-		}
-	],
-	"assets": {
-		"directory": "./worksClient/dist",
-		"not_found_handling": "single-page-application",
-		"run_worker_first": [
-			"/api/*"
-		]
-	}
+  "name": "works",
+  "main": "./worksServer/src/worker.ts",
+  "compatibility_date": "2026-12-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "0ef4b7f67aa841478f854cda60b6da55"
+    }
+  ],
+  "assets": {
+    "directory": "./worksClient/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    },
+    "issues": {
+      "enabled": false
+    }
+  }
 }

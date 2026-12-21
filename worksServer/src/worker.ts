@@ -15,7 +15,7 @@ import monitoringRoute from './routes/api/v1/monitoring'
 import productPolicy from './routes/api/v1/product-policy'
 import subscriptions from './routes/api/v1/subscriptions'
 
-const app = Fastify({ pluginTimeout: 0 })
+const app = Fastify({ pluginTimeout: 0, logger: true })
 
 app.register(sensible)
 app.register(support)
