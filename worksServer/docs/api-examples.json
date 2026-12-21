@@ -1,0 +1,45 @@
+{
+  "ingestEmail": {
+    "method": "POST",
+    "path": "/api/v1/emails",
+    "headers": {
+      "Idempotency-Key": "mail-20261221-001",
+      "x-email-timestamp": "1766344322",
+      "x-email-signature": "sha256=<HMAC>"
+    },
+    "body": {
+      "messageId": "<job-20261221@example.com>",
+      "receivedAt": "2026-12-21T20:32:02Z",
+      "subject": "דרוש מפתח תוכנה",
+      "rawMimeBase64": "<BASE64_MIME>"
+    }
+  },
+  "publishJob": {
+    "method": "POST",
+    "path": "/api/v1/admin/jobs/{jobId}/publish",
+    "headers": {
+      "x-admin-secret": "<SECRET>",
+      "x-admin-role": "approver",
+      "Idempotency-Key": "publish-{jobId}-20261221"
+    },
+    "body": {
+      "visibility": "members",
+      "hideCompanyName": false
+    }
+  },
+  "subscribe": {
+    "method": "POST",
+    "path": "/api/v1/subscriptions",
+    "body": {
+      "email": "candidate@example.com",
+      "consent": true,
+      "consentTextVersion": "2026-12-21",
+      "preferences": {
+        "categories": ["הייטק"],
+        "regions": ["מרכז"],
+        "employmentScopes": ["full_time"],
+        "frequency": "weekly"
+      }
+    }
+  }
+}
